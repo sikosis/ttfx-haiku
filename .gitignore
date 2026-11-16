@@ -4,3 +4,4 @@
 *.swp
 *.swo
 compile_commands.json
+update-git.sh
