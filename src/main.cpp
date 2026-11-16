@@ -176,8 +176,10 @@ int main(int argc, char** argv)
 		effect_options.seed = options.seed;
 		effect_options.seed_given = options.seed_given;
 		for (;;) {
+			const std::vector<ttfx::Glyph> visible_glyphs = ttfx::clip_glyphs(
+				glyphs, ttfx::terminal_size());
 			const bool completed = selected_effect->run(
-				glyphs, effect_options, terminal, gInterrupted, gResized);
+				visible_glyphs, effect_options, terminal, gInterrupted, gResized);
 			if (completed)
 				return 0;
 			if (gInterrupted != 0)

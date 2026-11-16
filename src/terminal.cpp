@@ -127,6 +127,18 @@ std::vector<Glyph> layout_utf8(const std::string& input)
 	return glyphs;
 }
 
+std::vector<Glyph> clip_glyphs(const std::vector<Glyph>& glyphs, const Size& bounds)
+{
+	std::vector<Glyph> clipped;
+	clipped.reserve(glyphs.size());
+	for (const Glyph& glyph : glyphs) {
+		if (glyph.column >= 0 && glyph.column < bounds.columns
+			&& glyph.row >= 0 && glyph.row < bounds.rows)
+			clipped.push_back(glyph);
+	}
+	return clipped;
+}
+
 TerminalSession::TerminalSession(bool enabled)
 	: enabled_(enabled)
 {

@@ -22,6 +22,7 @@ Size terminal_size();
 bool stdout_is_terminal();
 bool stdin_is_terminal();
 std::vector<Glyph> layout_utf8(const std::string& input);
+std::vector<Glyph> clip_glyphs(const std::vector<Glyph>& glyphs, const Size& bounds);
 
 class TerminalSession {
 public:

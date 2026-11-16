@@ -98,4 +98,15 @@ fi
 printf 'this text is deliberately wider than the test canvas\n' \
 	| COLUMNS=8 LINES=2 "$binary" --no-color --frame-rate 0 expand >/dev/null
 
+# Every effect must tolerate input outside the visible viewport. Several effects
+# keep per-row or per-column state, so exercise both dimensions rather than only
+# relying on the renderer to discard off-screen cells.
+effects=$("$binary" --list-effects)
+for effect in $effects; do
+	printf 'wide\n' \
+		| COLUMNS=1 LINES=4 "$binary" --seed 42 --no-color --frame-rate 0 "$effect" >/dev/null
+	printf 'top\nbottom\n' \
+		| COLUMNS=8 LINES=1 "$binary" --seed 42 --no-color --frame-rate 0 "$effect" >/dev/null
+done
+
 echo "smoke tests passed"
