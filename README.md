@@ -84,6 +84,12 @@ For packaging or staged installation, override `PREFIX` and `DESTDIR`:
 make install PREFIX=/boot/system/non-packaged DESTDIR=/tmp/package-root
 ```
 
+On Haiku, run `make hpkg` to build an installable package with the native
+`package` tool. The result is written to
+`build/Haiku-<machine>/ttfx_haiku-<version>-<revision>-<arch>.hpkg`.
+The package installs the `ttfx` command. Set `PACKAGE_REVISION` to override
+the default revision of 1.
+
 ## Compatibility status
 
 The C++ port provides a usable native implementation of every upstream effect,
