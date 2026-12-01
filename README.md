@@ -108,3 +108,5 @@ before submitting a pull request.
 This project is available under the MIT License. See [`LICENSE`](LICENSE).
 It is a clean C++ implementation based on the behavior of `omacom/ttfx`, which
 itself was ported from ChrisBuilds' TerminalTextEffects.
+
+Haiku port attribution: ©2026 Sikosis + Codex AI.

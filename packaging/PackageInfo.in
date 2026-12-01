@@ -3,12 +3,13 @@ version @VERSION@-@REVISION@
 architecture @ARCH@
 summary "Terminal text effects for Haiku"
 description "Animate text from a file or standard input with 37 terminal text effects."
-vendor "ttfx-haiku contributors"
+vendor "Sikosis"
 packager "ttfx-haiku contributors"
 copyrights {
-	"Copyright (c) 2026 ttfx-haiku contributors"
 	"Copyright (c) 2026 37signals / omacom-io"
-	"Copyright (c) 2023 ChrisBuilds"
+	"Copyright (c) 2023 ChrisBuilds (TerminalTextEffects)"
+	"Copyright (c) 2026 ttfx-haiku contributors"
+	"©2026 Sikosis + Codex AI"
 }
 licenses {
 	"MIT"
